@@ -1,0 +1,5 @@
+# Material del curso: no se publica
+input/
+.claude/
+node_modules/
+__pycache__/

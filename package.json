@@ -1,0 +1,1 @@
+{"name":"10enmates","private":true,"type":"module","scripts":{"test":"node tools/verificar.mjs"}}
