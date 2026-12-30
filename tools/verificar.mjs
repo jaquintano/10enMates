@@ -65,6 +65,13 @@ const C = {
   't4.for3': b => { const a = b.q.match(/_\{(\d+)/)[1] * Math.PI / 180, z = evalExpr(inner(b.ok).replace(/\\,/g, '').replace(/\\sqrt(\d)/g, '√$1')); same(z, [2 * Math.cos(a), 2 * Math.sin(a)], 1e-6) || bad(b.id, b.q + b.ok); },
   't4.bin1': b => { const n = +b.q.match(/\d+/)[0]; ['1', 'i', '-1', '-i'][n % 4] === inner(b.ok) || bad(b.id, b.q); },
 };
+for (const i of [5, 6, 7, 8, 9]) C['t5.ind' + i] = limite;
+C['t5.inf7'] = b => limite({ ...b, ans: F(inner(b.ok))(0) });
+// Evalúa la función muy cerca del punto (por los dos lados) o muy lejos
+function limite(b) {
+  const [, a, e] = math(b.q).find(x => x.includes('lim')).match(/x\\to([^}]*)\}(.*)/), f = F(e);
+  (a.includes('infty') ? [1e6] : [+a - 1e-5, +a + 1e-5]).forEach(x => eq(f(x), b.ans, 1e-3) || bad(b.id, b.q + ' → ' + f(x) + ' ≠ ' + b.ans));
+}
 function tri(b) { const [, f, a] = b.q.match(/\\(sen|cos|tg)(\d+)/), v = Math[{ sen: 'sin', cos: 'cos', tg: 'tan' }[f]](a * Math.PI / 180); eq(v, F(inner(b.ok))(0)) || bad(b.id, b.q + b.ok); b.opts.filter(o => !o.ok && !o.t.includes('nexists')).forEach(o => eq(v, F(inner(o.t))(0)) && bad(b.id, 'distractor válido ' + b.q + o.t)); }
 
 const ids = new Set(), sk = new Set(TEMAS.flatMap(t => Object.keys(t.s))); let checked = new Set(), N = 250;

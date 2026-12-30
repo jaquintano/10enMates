@@ -38,7 +38,7 @@ export const TEMAS = [
   { id: 't2', n: 'Sistemas', c: 'Tema 2', s: { 't2.gau': 'Método de Gauss', 't2.cla': 'Clasificar sistemas', 't2.pro': 'Plantear problemas' } },
   { id: 't3', n: 'Trigonometría', c: 'Tema 3', s: { 't3.raz': 'Razones y relaciones', 't3.ang': 'Ángulos notables y radianes', 't3.red': 'Reducir al primer cuadrante', 't3.tri': 'Resolver triángulos', 't3.for': 'Fórmulas de ángulos', 't3.ecu': 'Ecuaciones trigonométricas' } },
   { id: 't4', n: 'Números complejos', c: 'Tema 4', s: { 't4.for': 'Formas y conceptos', 't4.bin': 'Operar en binómica', 't4.pol': 'Operar en polar', 't4.ecu': 'Ecuaciones y parámetros' } },
-  { id: 't5', n: 'Funciones y límites', c: 'Tema 5', s: { 't5.dom': 'Dominio y características', 't5.l0': 'Límites en un punto', 't5.inf': 'Límites en el infinito', 't5.con': 'Continuidad', 't5.asi': 'Asíntotas' } },
+  { id: 't5', n: 'Funciones y límites', c: 'Tema 5', s: { 't5.dom': 'Dominio y características', 't5.l0': 'Límites en un punto', 't5.inf': 'Límites en el infinito', 't5.ind': 'Indeterminaciones', 't5.con': 'Continuidad', 't5.asi': 'Asíntotas' } },
   { id: 'm', n: 'Matefaltas', c: 'Rigor', s: { 'm.gen': 'Generales', 'm.tem': 'Por temas' } },
 ];
 export const ERR = {

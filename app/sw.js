@@ -1,5 +1,5 @@
 // Al publicar cambios, sube VERSION: los móviles se actualizan solos la próxima vez que abran con internet.
-const VERSION = 1;
+const VERSION = 2;
 // GitHub Pages comparte el almacenamiento entre todas las webs del mismo usuario.
 // Por eso la caché lleva prefijo propio y solo se borran versiones antiguas de ESTA app.
 const PREFIX = 'mates10-', CACHE = PREFIX + 'v' + VERSION;

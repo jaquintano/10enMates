@@ -55,7 +55,7 @@ export const errors = () => { const c = {}; S.log.slice(-150).forEach(l => l.e.f
 export const streak = () => { let n = 0; const d = new Date(); const k = () => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; if (!S.days[k()]) d.setDate(d.getDate() - 1); while (S.days[k()]) { n++; d.setDate(d.getDate() - 1); } return n; };
 
 // Examen: temas 1-4 valen 6 puntos y el tema 5, 4, como en el simulacro. Las matefaltas restan aparte.
-const EX = [['t1.exp', 't1.log'], ['t1.rac', 't1.pol'], ['t2.pro', 't2.cla'], ['t2.gau'], ['t3.ecu'], ['t3.tri'], ['t4.for', 't4.pol'], ['t4.ecu', 't4.bin'], ['t5.l0'], ['t5.inf'], ['t5.con'], ['t5.asi'], ['t5.asi', 't5.dom']];
+const EX = [['t1.exp', 't1.log'], ['t1.rac', 't1.pol'], ['t2.pro', 't2.cla'], ['t2.gau'], ['t3.ecu'], ['t3.tri'], ['t4.for', 't4.pol'], ['t4.ecu', 't4.bin'], ['t5.ind'], ['t5.l0', 't5.inf'], ['t5.con'], ['t5.asi'], ['t5.asi', 't5.dom']];
 export const exam = () => {
   const u = new Set(), take = (sk, hard) => { let p = bank.filter(i => sk.includes(i.s) && !u.has(i.id) && i.type !== 'fill'); const h = p.filter(i => i.type === 'steps' || i.type === 'num' || i.type === 'vis'); if (hard && h.length) p = h; const r = pick(p); u.add(r.id); return r; };
   return [...EX.map((s, i) => ({ it: take(s, i % 3 !== 2), pts: i < 8 ? .75 : .8 })), ...[0, 1, 2].map(() => ({ it: take(['m.gen', 'm.tem']), pts: 0 }))];
